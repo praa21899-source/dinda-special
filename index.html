@@ -1,0 +1,914 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe5ef">
+<title>A Little Surprise for Dinda ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ font-family:'Quicksand',sans-serif;
+ background:linear-gradient(135deg,#ffe5ef,#fff4f8,#fce4ec);
+ color:#80516a;
+ text-align:center;
+}
+
+.music-btn{
+ position:fixed;
+ top:12px;
+ right:12px;
+ z-index:20;
+ padding:11px 16px;
+ font-size:13px;
+}
+
+.top{
+ width:100%;
+ max-width:440px;
+ margin:65px auto 0;
+ padding:0 18px;
+}
+
+.progress{
+ height:9px;
+ background:#f5c9da;
+ border-radius:20px;
+ overflow:hidden;
+}
+
+.progress-bar{
+ height:100%;
+ width:0;
+ background:#e66d9e;
+ transition:width .3s;
+}
+
+.counter{font-size:12px;margin:8px 0}
+
+.page{
+ display:none;
+ min-height:calc(100vh - 115px);
+ padding:20px 18px 35px;
+ align-items:center;
+ justify-content:center;
+}
+
+.page.active{display:flex}
+
+.card{
+ width:100%;
+ max-width:450px;
+ padding:27px 21px;
+ background:rgba(255,255,255,.9);
+ border:1px solid white;
+ border-radius:27px;
+ box-shadow:0 10px 35px #d98eaa30;
+}
+
+h1{
+ font-family:'Pacifico',cursive;
+ color:#d65c91;
+ font-size:29px;
+ font-weight:400;
+}
+
+h2{color:#d65c91}
+p{line-height:1.8}
+
+.emoji{font-size:48px;margin:8px}
+
+button{
+ border:0;
+ border-radius:30px;
+ padding:13px 21px;
+ margin:6px;
+ background:#e982aa;
+ color:white;
+ font-family:inherit;
+ font-size:14px;
+ font-weight:700;
+ cursor:pointer;
+ transition:.2s;
+}
+
+button:active{transform:scale(.96)}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+.secondary{
+ background:#f8d1e0;
+ color:#91516e;
+}
+
+.navigation{
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ margin-top:20px;
+}
+
+.navigation button{flex:1}
+
+.answer{
+ display:block;
+ width:100%;
+ background:#fff0f5;
+ color:#92536f;
+ border:2px solid #f5c9da;
+}
+
+.answer.selected{
+ background:#e982aa;
+ color:white;
+}
+
+.feedback{
+ min-height:28px;
+ font-weight:700;
+ color:#c65b89;
+}
+
+.game-box{
+ background:#fff0f5;
+ border:2px dashed #edb1c9;
+ border-radius:20px;
+ padding:16px;
+ margin:15px 0;
+}
+
+.game-score{
+ font-size:20px;
+ font-weight:700;
+ color:#d65c91;
+}
+
+.letter{
+ background:#fff3f7;
+ border-radius:18px;
+ padding:20px;
+ text-align:left;
+ line-height:1.9;
+}
+
+.small{font-size:12px;color:#aa8294}
+.hidden{display:none!important}
+
+/* GAME INTERAKTIF */
+
+.game-info{
+ display:flex;
+ justify-content:space-around;
+ gap:10px;
+ flex-wrap:wrap;
+ font-weight:700;
+ color:#d65c91;
+}
+
+.game-timer{
+ font-size:19px;
+ font-weight:700;
+ color:#d65c91;
+}
+
+.game-arena{
+ position:relative;
+ width:100%;
+ height:300px;
+ background:linear-gradient(145deg,#fff0f6,#ffe0ed);
+ border:2px dashed #edb1c9;
+ border-radius:20px;
+ overflow:hidden;
+ margin:15px 0;
+ touch-action:manipulation;
+}
+
+.game-target{
+ position:absolute;
+ width:65px;
+ height:65px;
+ padding:0;
+ margin:0;
+ border:0;
+ border-radius:50%;
+ background:transparent;
+ font-size:43px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ cursor:pointer;
+ animation:pop .2s ease;
+ z-index:2;
+ -webkit-tap-highlight-color:transparent;
+}
+
+@keyframes pop{
+ from{transform:scale(.3)}
+ to{transform:scale(1)}
+}
+
+@media(max-width:380px){
+ h1{font-size:25px}
+ .card{padding:22px 15px}
+ button{padding:12px 16px}
+ .game-arena{height:270px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+♫ Musik OFF
+</button>
+
+<audio id="bgMusic" loop preload="none">
+ <source src="music/magic.mp3" type="audio/mpeg">
+</audio>
+
+<div class="top">
+ <div class="progress">
+  <div class="progress-bar" id="progressBar"></div>
+ </div>
+ <div class="counter" id="counter">Halaman 1 dari 6</div>
+</div>
+
+<!-- HALAMAN 1 -->
+
+<section class="page active" id="page1">
+ <div class="card">
+  <div class="emoji">🎀🌷</div>
+  <h1>Hi, Dinda!</h1>
+  <h2>A Little Something For You ♡</h2>
+  <p>Ada kejutan kecil yang sudah disiapkan untukmu.</p>
+  <p>Isinya sedikit random, sedikit lucu, dan semoga bisa membuat harimu lebih menyenangkan.</p>
+  <button onclick="goToPage(2)">Mulai Kejutan ✨</button>
+ </div>
+</section>
+
+<!-- HALAMAN 2 -->
+
+<section class="page" id="page2">
+ <div class="card">
+  <div class="emoji">🧸💗</div>
+  <h1>Mini Quiz!</h1>
+  <p id="questionNumber">Pertanyaan 1 dari 5</p>
+  <h2 id="question"></h2>
+  <div id="answers"></div>
+  <p class="feedback" id="quizFeedback"></p>
+
+  <button id="quizNext" class="hidden" onclick="nextQuestion()">
+   Pertanyaan Berikutnya ➜
+  </button>
+
+  <div class="navigation">
+   <button class="secondary" onclick="goToPage(1)">← Kembali</button>
+   <button id="quizContinue" class="hidden" onclick="goToPage(3)">
+    Lanjut ke Game ➜
+   </button>
+  </div>
+ </div>
+</section>
+
+<!-- HALAMAN 3: GAME -->
+
+<section class="page" id="page3">
+ <div class="card">
+
+  <div class="emoji">💖</div>
+  <h1>Catch the Hearts!</h1>
+
+  <p>
+   Ketuk hati yang bermunculan!
+   Hindari bom dan kumpulkan skor! 😆
+  </p>
+
+  <div class="game-box">
+
+   <h2 id="levelText">Level 1</h2>
+
+   <div class="game-info">
+    <span>💗 Skor: <span id="score">0</span></span>
+    <span>🎯 Target: <span id="target">3</span></span>
+   </div>
+
+   <p class="game-timer">
+    ⏱️ Waktu: <span id="gameTime">25</span> detik
+   </p>
+
+   <div class="game-arena" id="gameArena">
+    <p style="padding:65px 10px;color:#c66a91">
+     Tekan mulai untuk bermain! 🎀
+    </p>
+   </div>
+
+   <p class="feedback" id="gameFeedback">
+    Siap bermain? 💗
+   </p>
+
+   <button id="startGameBtn" onclick="startGame()">
+    Mulai Game 🎮
+   </button>
+
+   <button id="gameContinue" class="hidden" onclick="goToPage(4)">
+    Lanjut ke Hadiah 🎁
+   </button>
+
+  </div>
+
+  <div class="navigation">
+   <button class="secondary" onclick="goToPage(2)">← Kembali</button>
+  </div>
+
+ </div>
+</section>
+
+<!-- HALAMAN 4 -->
+
+<section class="page" id="page4">
+ <div class="card">
+  <div class="emoji">🎁✨</div>
+  <h1>Mystery Gift!</h1>
+  <p>Ada hadiah kecil yang tersembunyi di dalam kotak ini.</p>
+
+  <button id="openGiftBtn" onclick="openGift()">
+   Buka Hadiah 🎀
+  </button>
+
+  <h2 id="giftResult"></h2>
+  <p id="giftText"></p>
+
+  <button id="giftContinue" class="hidden" onclick="goToPage(5)">
+   Baca Surat 💌
+  </button>
+
+  <div class="navigation">
+   <button class="secondary" onclick="goToPage(3)">← Kembali</button>
+  </div>
+ </div>
+</section>
+
+<!-- HALAMAN 5 -->
+
+<section class="page" id="page5">
+ <div class="card">
+  <div class="emoji">💌</div>
+  <h1>A Little Letter</h1>
+
+  <div class="letter">
+   Hai, Dinda!<br><br>
+
+   Semoga kamu selalu punya alasan untuk tersenyum,
+   bahkan di hari yang terasa melelahkan.<br><br>
+
+   Jangan terlalu keras sama diri sendiri, ya.
+   Kamu boleh beristirahat saat lelah dan bangga dengan
+   setiap langkah kecil yang sudah kamu lakukan.<br><br>
+
+   Tetap semangat menjalani hari-harimu.
+   Semoga banyak hal baik datang menghampirimu,
+   satu per satu. 🌷<br><br>
+
+   Jangan lupa bahagia dan terus jadi dirimu sendiri.<br><br>
+
+   Dari seseorang yang ingin memberikan sedikit warna di harimu. ♡
+  </div>
+
+  <button onclick="goToPage(6)">Kejutan Terakhir ✨</button>
+
+  <div class="navigation">
+   <button class="secondary" onclick="goToPage(4)">← Kembali</button>
+  </div>
+ </div>
+</section>
+
+<!-- HALAMAN 6 -->
+
+<section class="page" id="page6">
+ <div class="card">
+  <div class="emoji">🌸🎉💗</div>
+  <h1>Surprise!</h1>
+  <h2>For Dinda Sri Wahyuni</h2>
+
+  <p>Terima kasih sudah membuka kejutan kecil ini sampai akhir.</p>
+  <p>Semoga hari-harimu dipenuhi kebahagiaan, cerita seru, dan hal-hal baik.</p>
+
+  <h1>Stay Happy! ♡</h1>
+
+  <p class="small">A little website, with a little wish for you.</p>
+
+  <button onclick="restartAll()">Ulangi dari Awal ↻</button>
+
+  <div class="navigation">
+   <button class="secondary" onclick="goToPage(5)">← Kembali</button>
+  </div>
+ </div>
+</section>
+
+<script>
+
+/* NAVIGASI */
+
+let currentPage=1;
+const totalPages=6;
+
+let quizFinished=false;
+let gameFinished=false;
+let giftOpened=false;
+
+function goToPage(number){
+
+ if(number<1 || number>totalPages)return;
+
+ if(number===3 && !quizFinished){
+  alert('Selesaikan kuisnya dulu ya! 💗');
+  return;
+ }
+
+ if(number===4 && !gameFinished){
+  alert('Selesaikan game terlebih dahulu! 🎮');
+  return;
+ }
+
+ if(number===5 && !giftOpened){
+  alert('Buka hadiah misterinya dulu! 🎁');
+  return;
+ }
+
+ currentPage=number;
+
+ document.querySelectorAll('.page').forEach(page=>{
+  page.classList.remove('active');
+ });
+
+ document.getElementById('page'+number).classList.add('active');
+
+ document.getElementById('counter').textContent=
+  'Halaman '+number+' dari '+totalPages;
+
+ document.getElementById('progressBar').style.width=
+  (number/totalPages*100)+'%';
+
+ window.scrollTo({top:0,behavior:'smooth'});
+
+ if(number===2)renderQuestion();
+
+}
+
+/* MUSIK */
+
+const music=document.getElementById('bgMusic');
+const musicBtn=document.getElementById('musicBtn');
+
+async function toggleMusic(){
+
+ if(music.paused){
+
+  try{
+   await music.play();
+   musicBtn.textContent='♫ Musik ON';
+  }catch(error){
+   musicBtn.textContent='♫ Musik OFF';
+   alert('Pastikan file music/magic.mp3 sudah diunggah dengan benar.');
+  }
+
+ }else{
+
+  music.pause();
+  musicBtn.textContent='♫ Musik OFF';
+
+ }
+
+}
+
+music.addEventListener('play',()=>{
+ musicBtn.textContent='♫ Musik ON';
+});
+
+music.addEventListener('pause',()=>{
+ musicBtn.textContent='♫ Musik OFF';
+});
+
+/* QUIZ */
+
+const questions=[
+
+ {
+  q:'Kalau sedang capek, paling cocok melakukan apa?',
+  answers:['Istirahat dulu 😴','Memaksakan diri 😵','Marah ke bantal 😂'],
+  feedback:[
+   'Betul! Jangan lupa istirahat. 💗',
+   'Hehe, jangan terlalu memaksakan diri.',
+   'Bantalnya jangan ikut disalahkan! 😂'
+  ]
+ },
+
+ {
+  q:'Pilih satu hadiah!',
+  answers:['Bunga 🌷','Cokelat 🍫','Boneka 🧸'],
+  feedback:[
+   'Bunga memang cantik! 🌷',
+   'Cokelat selalu menarik! 🍫',
+   'Boneka juga lucu! 🧸'
+  ]
+ },
+
+ {
+  q:'Hari yang menyenangkan itu seperti apa?',
+  answers:['Banyak tertawa 😆','Bisa beristirahat 🌸','Mendapat kabar baik 💌'],
+  feedback:[
+   'Tertawa itu menyenangkan!',
+   'Istirahat juga penting!',
+   'Kabar baik memang bikin bahagia!'
+  ]
+ },
+
+ {
+  q:'Kalau mendapat kejutan kecil?',
+  answers:['Senang dong! 💗','Bingung 😳','Pura-pura biasa 😎'],
+  feedback:[
+   'Nah, semoga kejutan ini bikin senang!',
+   'Hehe, memang sedikit misterius.',
+   'Wah, jago menyembunyikan ekspresi!'
+  ]
+ },
+
+ {
+  q:'Pesan terakhir untuk hari ini?',
+  answers:['Tetap semangat! ✨','Jangan lupa bahagia 🌷','Semua benar! 💖'],
+  feedback:[
+   'Semangat terus!',
+   'Jangan lupa tersenyum!',
+   'Betul, semuanya untukmu! 💖'
+  ]
+ }
+
+];
+
+let questionIndex=0;
+let answerLocked=false;
+
+function renderQuestion(){
+
+ if(quizFinished)return;
+
+ const item=questions[questionIndex];
+
+ document.getElementById('questionNumber').textContent=
+  'Pertanyaan '+(questionIndex+1)+' dari '+questions.length;
+
+ document.getElementById('question').textContent=item.q;
+
+ document.getElementById('quizFeedback').textContent='';
+
+ document.getElementById('quizNext').classList.add('hidden');
+
+ document.getElementById('quizContinue').classList.add('hidden');
+
+ const answers=document.getElementById('answers');
+
+ answers.innerHTML='';
+
+ answerLocked=false;
+
+ item.answers.forEach((answer,index)=>{
+
+  const button=document.createElement('button');
+
+  button.className='answer';
+  button.textContent=answer;
+
+  button.addEventListener('click',()=>{
+
+   if(answerLocked)return;
+
+   answerLocked=true;
+
+   document.querySelectorAll('.answer').forEach(btn=>{
+    btn.disabled=true;
+   });
+
+   document.getElementById('quizFeedback').textContent=
+    item.feedback[index];
+
+   document.getElementById('quizNext').textContent=
+    questionIndex===questions.length-1
+    ? 'Selesai!'
+    : 'Berikutnya ➜';
+
+   document.getElementById('quizNext').classList.remove('hidden');
+
+  });
+
+  answers.appendChild(button);
+
+ });
+
+}
+
+function nextQuestion(){
+
+ if(!answerLocked)return;
+
+ if(questionIndex<questions.length-1){
+
+  questionIndex++;
+  renderQuestion();
+
+ }else{
+
+  quizFinished=true;
+
+  document.getElementById('questionNumber').textContent='Kuis selesai!';
+
+  document.getElementById('question').textContent=
+   'Yey! Kamu berhasil menyelesaikan semuanya! 🎉';
+
+  document.getElementById('answers').innerHTML='';
+
+  document.getElementById('quizFeedback').textContent=
+   'Sekarang waktunya bermain!';
+
+  document.getElementById('quizNext').classList.add('hidden');
+
+  document.getElementById('quizContinue').classList.remove('hidden');
+
+ }
+
+}
+
+/* GAME CATCH THE HEARTS */
+
+const targets=[3,4,5];
+
+let gameLevel=0;
+let gameScore=0;
+let gameRunning=false;
+let gameTime=25;
+
+let gameTimer=null;
+let spawnTimer=null;
+
+function updateGame(){
+
+ document.getElementById('levelText').textContent=
+  'Level '+(gameLevel+1);
+
+ document.getElementById('target').textContent=
+  targets[gameLevel];
+
+ document.getElementById('score').textContent=gameScore;
+
+ document.getElementById('gameTime').textContent=gameTime;
+
+}
+
+function startGame(){
+
+ if(gameRunning || gameFinished)return;
+
+ gameRunning=true;
+ gameTime=25;
+ gameScore=0;
+
+ document.getElementById('startGameBtn').classList.add('hidden');
+
+ document.getElementById('gameFeedback').textContent=
+  'Ayo tangkap hati sebanyak mungkin! 💗';
+
+ updateGame();
+
+ spawnTarget();
+
+ gameTimer=setInterval(()=>{
+
+  gameTime--;
+
+  updateGame();
+
+  if(gameTime<=0){
+   endLevel(false);
+  }
+
+ },1000);
+
+}
+
+function spawnTarget(){
+
+ if(!gameRunning)return;
+
+ const arena=document.getElementById('gameArena');
+
+ arena.innerHTML='';
+
+ const item=document.createElement('button');
+
+ item.className='game-target';
+
+ const isHeart=Math.random()<0.75;
+
+ item.textContent=isHeart?'💗':'💣';
+
+ const maxX=Math.max(0,arena.clientWidth-70);
+ const maxY=Math.max(0,arena.clientHeight-70);
+
+ item.style.left=Math.random()*maxX+'px';
+ item.style.top=Math.random()*maxY+'px';
+
+ item.onclick=function(){
+
+  if(!gameRunning)return;
+
+  if(isHeart){
+
+   gameScore++;
+
+   document.getElementById('gameFeedback').textContent=
+    'Yeay! Kamu mendapatkan hati! 💖';
+
+  }else{
+
+   gameTime=Math.max(0,gameTime-3);
+
+   document.getElementById('gameFeedback').textContent=
+    'Ups! Terkena bom! -3 detik 💣';
+
+  }
+
+  updateGame();
+
+  if(gameScore>=targets[gameLevel]){
+   endLevel(true);
+   return;
+  }
+
+  if(gameTime<=0){
+   endLevel(false);
+   return;
+  }
+
+  spawnTarget();
+
+ };
+
+ arena.appendChild(item);
+
+ clearTimeout(spawnTimer);
+
+ spawnTimer=setTimeout(()=>{
+
+  if(gameRunning)spawnTarget();
+
+ },1100);
+
+}
+
+function endLevel(success){
+
+ gameRunning=false;
+
+ clearInterval(gameTimer);
+ clearTimeout(spawnTimer);
+
+ document.getElementById('gameArena').innerHTML='';
+
+ if(success){
+
+  if(gameLevel<targets.length-1){
+
+   document.getElementById('gameFeedback').textContent=
+    'Level berhasil! Siap untuk tantangan berikutnya? 🎉';
+
+   gameLevel++;
+   gameScore=0;
+
+   updateGame();
+
+   document.getElementById('startGameBtn').textContent=
+    'Level Berikutnya ➜';
+
+   document.getElementById('startGameBtn').classList.remove('hidden');
+
+  }else{
+
+   gameFinished=true;
+
+   document.getElementById('gameFeedback').textContent=
+    'YAY! Semua level berhasil diselesaikan! 🏆💗';
+
+   document.getElementById('gameContinue').classList.remove('hidden');
+
+  }
+
+ }else{
+
+  document.getElementById('gameFeedback').textContent=
+   'Waktu habis! Coba lagi ya! 💗';
+
+  document.getElementById('startGameBtn').textContent=
+   'Coba Lagi ↻';
+
+  document.getElementById('startGameBtn').classList.remove('hidden');
+
+ }
+
+}
+
+function resetGame(){
+
+ clearInterval(gameTimer);
+ clearTimeout(spawnTimer);
+
+ gameLevel=0;
+ gameScore=0;
+ gameTime=25;
+ gameRunning=false;
+ gameFinished=false;
+
+ document.getElementById('gameArena').innerHTML=
+  '<p style="padding:65px 10px;color:#c66a91">Tekan mulai untuk bermain! 🎀</p>';
+
+ document.getElementById('gameFeedback').textContent=
+  'Siap bermain? 💗';
+
+ document.getElementById('startGameBtn').textContent=
+  'Mulai Game 🎮';
+
+ document.getElementById('startGameBtn').classList.remove('hidden');
+
+ document.getElementById('gameContinue').classList.add('hidden');
+
+ updateGame();
+
+}
+
+/* MYSTERY GIFT */
+
+function openGift(){
+
+ if(giftOpened)return;
+
+ giftOpened=true;
+
+ document.getElementById('giftResult').textContent=
+  '🎉 Surprise! 🎉';
+
+ document.getElementById('giftText').textContent=
+  'Hadiahmu adalah satu doa baik untukmu! Semoga selalu sehat, bahagia, dikelilingi orang-orang baik, dan semua hal yang sedang kamu usahakan berjalan lancar. 💗';
+
+ document.getElementById('openGiftBtn').disabled=true;
+
+ document.getElementById('openGiftBtn').textContent=
+  'Hadiah sudah dibuka ♡';
+
+ document.getElementById('giftContinue').classList.remove('hidden');
+
+}
+
+/* RESET SEMUA */
+
+function restartAll(){
+
+ questionIndex=0;
+ quizFinished=false;
+ answerLocked=false;
+
+ giftOpened=false;
+
+ document.getElementById('giftResult').textContent='';
+ document.getElementById('giftText').textContent='';
+
+ document.getElementById('openGiftBtn').disabled=false;
+
+ document.getElementById('openGiftBtn').textContent=
+  'Buka Hadiah 🎀';
+
+ document.getElementById('giftContinue').classList.add('hidden');
+
+ document.getElementById('quizContinue').classList.add('hidden');
+ document.getElementById('quizNext').classList.add('hidden');
+
+ resetGame();
+
+ renderQuestion();
+
+ goToPage(1);
+
+}
+
+/* MULAI */
+
+renderQuestion();
+updateGame();
+
+</script>
+
+</body>
+</html>
